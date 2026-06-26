@@ -2,6 +2,21 @@
 const nav=document.getElementById('navbar');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>50)});
 
+// NAV móvil (hamburguesa)
+const navToggle=document.getElementById('navToggle');
+if(navToggle){
+  navToggle.addEventListener('click',()=>{
+    const abierto=nav.classList.toggle('mobile-open');
+    navToggle.setAttribute('aria-expanded',abierto?'true':'false');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      nav.classList.remove('mobile-open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+}
+
 // Reveal on scroll
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});

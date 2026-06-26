@@ -565,10 +565,34 @@ footer{
 .badge-terminada{background:var(--kw-glow);color:var(--kw)}
 .badge-cancelada{background:rgba(192,57,43,.15);color:#e57368}
 
+/* ─── MENÚ MÓVIL (hamburguesa) ─── */
+.nav-toggle{
+  display:none;background:none;border:none;color:var(--white);
+  padding:6px;cursor:pointer;line-height:0;
+}
+.nav-link-mobile-only{display:none}
+
 /* ─── RESPONSIVE ─── */
 @media(max-width:960px){
   nav,nav.scrolled{padding:16px 28px}
-  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:block}
+  .nav-cta{display:none}
+  .nav-links{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(8,8,8,.98);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .nav-links li{width:100%}
+  .nav-links a{
+    display:block;padding:16px 28px;
+    border-top:1px solid var(--border-dim);
+    font-size:13px;
+  }
+  .nav-link-mobile-only{display:block}
+  nav.mobile-open .nav-links{max-height:70vh;overflow-y:auto}
   section{padding:80px 28px}
   #hero{padding:100px 28px 60px}
   .hero-inner{grid-template-columns:1fr;gap:52px}
