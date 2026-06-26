@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Mis citas | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="padding-bottom:40px">
+  <div class="si">
+    <div class="eyebrow">Panel trabajador</div>
+    <h1 class="sec-title">Mis <span>citas asignadas</span></h1>
+    <p>Marca cada cita como comenzada o terminada a medida que avanzas. El admin lo ve al instante.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="si">
+    <div class="tabla-wrap">
+      <table class="tabla-citas">
+        <thead>
+          <tr>
+            <th>Fecha / Hora</th>
+            <th>Servicio</th>
+            <th>Cliente</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in citas %}
+          <tr data-cita-id="{{ c.id }}">
+            <td>{{ c.fecha }}<br><small>{{ c.hora }}</small></td>
+            <td>{{ c.servicio.nombre if c.servicio else '—' }}</td>
+            <td>{{ c.cliente_nombre }}<br><small>{{ c.cliente_telefono or c.cliente_email }}</small></td>
+            <td class="celda-estado"><span class="badge-estado badge-{{ c.estado }}">{{ c.estado }}</span></td>
+            <td class="celda-accion">
+              {% if c.estado in ('pendiente', 'asignada') %}
+              <form method="post" action="/trabajador/citas/{{ c.id }}/estado">
+                <input type="hidden" name="estado" value="comenzada">
+                <button type="submit" class="btn-s">Comenzar</button>
+              </form>
+              {% elif c.estado == 'comenzada' %}
+              <form method="post" action="/trabajador/citas/{{ c.id }}/estado">
+                <input type="hidden" name="estado" value="terminada">
+                <button type="submit" class="btn-p">Terminar</button>
+              </form>
+              {% else %}
+              <span class="empty-state" style="padding:0">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="empty-state">No tienes citas asignadas todavía.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  const protocolo = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const socket = new WebSocket(`${protocolo}//${location.host}/ws/citas`);
+
+  socket.onmessage = (evento) => {
+    const datos = JSON.parse(evento.data);
+    if (datos.tipo !== 'actualizacion_cita') return;
+    const fila = document.querySelector(`tr[data-cita-id="${datos.cita.id}"]`);
+    if (!fila) return;
+    const celda = fila.querySelector('.celda-estado .badge-estado');
+    if (celda) {
+      celda.textContent = datos.cita.estado;
+      celda.className = 'badge-estado badge-' + datos.cita.estado;
+    }
+  };
+})();
+</script>
+{% endblock %}

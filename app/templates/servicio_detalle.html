@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ servicio.nombre }} | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="si">
+    <div class="eyebrow">{{ servicio.categoria | capitalize }}</div>
+    <h1 class="sec-title">{{ servicio.nombre }}</h1>
+    <p>{{ servicio.descripcion }}</p>
+    <div class="tags" style="margin-top:24px">
+      {% if servicio.precio_desde %}<div class="tag">💰 <span>Desde ${{ '{:,.0f}'.format(servicio.precio_desde) }}</span></div>{% endif %}
+      {% if servicio.duracion_minutos %}<div class="tag">⏱️ <span>{{ servicio.duracion_minutos }} min aprox.</span></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="si">
+    <div class="cnt-g">
+      <div>
+        <div class="eyebrow">Agenda tu cita</div>
+        <h2 class="sec-title" style="font-size:clamp(30px,4vw,40px)">Reserva en <span>minutos</span></h2>
+
+        {% if agendada %}
+        <div class="form-msg">¡Listo! Tu cita quedó registrada. Te contactaremos para confirmar el horario.</div>
+        {% elif errores %}
+        <div class="form-msg err">Revisa los datos del formulario e inténtalo de nuevo.</div>
+        {% endif %}
+
+        <form class="cnt-form" method="post" action="/servicios/{{ servicio.slug }}/agendar">
+          <div>
+            <label for="cliente_nombre">Nombre</label>
+            <input type="text" id="cliente_nombre" name="cliente_nombre" required>
+          </div>
+          <div>
+            <label for="cliente_email">Correo electrónico</label>
+            <input type="email" id="cliente_email" name="cliente_email" required>
+          </div>
+          <div>
+            <label for="cliente_telefono">Teléfono (opcional)</label>
+            <input type="tel" id="cliente_telefono" name="cliente_telefono">
+          </div>
+          <div>
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <div>
+            <label for="hora">Hora</label>
+            <input type="time" id="hora" name="hora" required>
+          </div>
+          <div>
+            <label for="notas">Notas (opcional)</label>
+            <textarea id="notas" name="notas" placeholder="Marca, modelo, año de tu moto..."></textarea>
+          </div>
+          <button type="submit" class="btn-p">Agendar cita</button>
+        </form>
+      </div>
+
+      <div class="cnt-card">
+        <div class="cnt-logo">Moto<span>Planet</span>SBK</div>
+        <div class="cnt-tagline">Tu mundo en dos ruedas</div>
+        <div class="cnt-badge">🏍️ Taller especializado</div>
+        <p style="color:var(--text-muted);margin-bottom:24px">¿Prefieres escribirnos directamente? Cuéntanos qué necesitas por Instagram.</p>
+        <a href="https://www.instagram.com/motoplanetsbk/" target="_blank" class="btn-p">Contáctanos en Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

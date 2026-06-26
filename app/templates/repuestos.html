@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Repuestos | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="si">
+    <div class="eyebrow">Catálogo</div>
+    <h1 class="sec-title">Repuestos <span>y accesorios</span></h1>
+    <p>Piezas originales y aftermarket de las mejores marcas, con disponibilidad en stock y garantía.</p>
+  </div>
+</section>
+
+<section>
+  <div class="si">
+    <div class="item-g">
+      {% for r in repuestos %}
+      <div class="item-card">
+        <img class="item-card-img" src="{{ r.imagen_url or '/static/img/motoplanetsbk/post-4.jpg' }}" alt="{{ r.nombre }}">
+        <div class="item-card-body">
+          <h3>{{ r.nombre }}</h3>
+          <p>{{ r.descripcion or '' }}</p>
+          <div class="item-card-meta">
+            <span>{{ r.marca or 'Sin marca' }} · {{ 'En stock' if r.stock and r.stock > 0 else 'Agotado' }}</span>
+            {% if r.precio %}<span class="item-card-price">${{ '{:,.0f}'.format(r.precio) }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <p class="empty-state">Aún no hay repuestos cargados. Configura Supabase y agrega filas a la tabla <b>repuestos</b>.</p>
+      {% endfor %}
+    </div>
+
+    <div class="cnt-card" style="margin-top:60px">
+      <div class="cnt-logo">¿No encuentras tu <span>repuesto</span>?</div>
+      <p style="color:var(--text-muted);margin:14px 0 28px">Escríbenos y lo conseguimos para ti.</p>
+      <a href="/contacto" class="btn-p">Contáctanos</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

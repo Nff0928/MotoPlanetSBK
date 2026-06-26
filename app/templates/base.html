@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MotoPlanetSBK | Motos & Accesorios{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ═══════ NAV (compartido en todas las páginas) ═══════ -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">Moto<span>Planet</span>SBK</a>
+  <ul class="nav-links">
+    <li><a href="/#nosotros">Nosotros</a></li>
+    <li><a href="/servicios">Servicios</a></li>
+    <li><a href="/#galeria">Galería</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+    {% if usuario %}
+      {% if usuario.rol == 'admin' %}
+      <li><a href="/admin/citas">Panel admin</a></li>
+      {% else %}
+      <li><a href="/trabajador/citas">Mis citas</a></li>
+      {% endif %}
+      <li><a href="/logout">Salir ({{ usuario.nombre }})</a></li>
+    {% else %}
+      <li><a href="/login">Staff</a></li>
+    {% endif %}
+  </ul>
+  <a href="https://www.instagram.com/motoplanetsbk/" target="_blank" class="nav-cta">Ver en IG</a>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- ═══════ FOOTER (compartido en todas las páginas) ═══════ -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-logo">Moto<span>Planet</span>SBK</div>
+    <div class="footer-copy">© 2026 MotoPlanetSBK · Colombia · Tu mundo en dos ruedas</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/motoplanetsbk/" target="_blank">Instagram</a>
+      <a href="/#nosotros">Nosotros</a>
+      <a href="/servicios">Servicios</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

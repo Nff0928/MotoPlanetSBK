@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Panel admin · Citas | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="padding-bottom:40px">
+  <div class="si">
+    <div class="eyebrow">Panel admin</div>
+    <h1 class="sec-title">Gestión de <span>citas</span></h1>
+    <p>Asigna trabajadores y controla el estado de cada cita. Los cambios se reflejan en tiempo real.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="si">
+    <div class="tabla-wrap">
+      <table class="tabla-citas">
+        <thead>
+          <tr>
+            <th>Fecha / Hora</th>
+            <th>Cliente</th>
+            <th>Servicio</th>
+            <th>Trabajador</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in citas %}
+          <tr data-cita-id="{{ c.id }}">
+            <td>{{ c.fecha }}<br><small>{{ c.hora }}</small></td>
+            <td>{{ c.cliente_nombre }}<br><small>{{ c.cliente_email }}</small></td>
+            <td>{{ c.servicio.nombre if c.servicio else '—' }}</td>
+            <td>
+              <form method="post" action="/admin/citas/{{ c.id }}/asignar" class="form-inline-citas">
+                <select name="trabajador_id" onchange="this.form.submit()">
+                  <option value="" {{ 'selected' if not c.trabajador_id else '' }} disabled>Sin asignar</option>
+                  {% for t in trabajadores %}
+                  <option value="{{ t.id }}" {{ 'selected' if c.trabajador_id == t.id else '' }}>{{ t.nombre }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td class="celda-estado">
+              <span class="badge-estado badge-{{ c.estado }}">{{ c.estado }}</span>
+              <form method="post" action="/admin/citas/{{ c.id }}/estado" class="form-inline-citas">
+                <select name="estado" onchange="this.form.submit()">
+                  {% for e in ['pendiente', 'asignada', 'comenzada', 'terminada', 'cancelada'] %}
+                  <option value="{{ e }}" {{ 'selected' if c.estado == e else '' }}>{{ e }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="empty-state">Todavía no hay citas agendadas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function(){
+  const protocolo = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const socket = new WebSocket(`${protocolo}//${location.host}/ws/citas`);
+
+  socket.onmessage = (evento) => {
+    const datos = JSON.parse(evento.data);
+    if (datos.tipo === 'nueva_cita') {
+      location.reload();
+      return;
+    }
+    if (datos.tipo === 'actualizacion_cita') {
+      const fila = document.querySelector(`tr[data-cita-id="${datos.cita.id}"]`);
+      if (!fila) { location.reload(); return; }
+      const celda = fila.querySelector('.celda-estado .badge-estado');
+      if (celda) {
+        celda.textContent = datos.cita.estado;
+        celda.className = 'badge-estado badge-' + datos.cita.estado;
+      }
+    }
+  };
+})();
+</script>
+{% endblock %}

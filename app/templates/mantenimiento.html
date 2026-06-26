@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Mantenimiento | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="si">
+    <div class="eyebrow">Taller especializado</div>
+    <h1 class="sec-title">Mantenimiento <span>preventivo y correctivo</span></h1>
+    <p>Revisiones periódicas, cambios de aceite, frenos, suspensión y diagnóstico completo para que tu moto rinda al máximo y dure más.</p>
+  </div>
+</section>
+
+<section>
+  <div class="si">
+    <div class="item-g">
+      {% for s in servicios %}
+      <div class="item-card">
+        <img class="item-card-img" src="{{ s.imagen_url or '/static/img/motoplanetsbk/post-2.jpg' }}" alt="{{ s.nombre }}">
+        <div class="item-card-body">
+          <h3>{{ s.nombre }}</h3>
+          <p>{{ s.descripcion or '' }}</p>
+          <div class="item-card-meta">
+            <span>Mantenimiento</span>
+            {% if s.precio_desde %}<span class="item-card-price">Desde ${{ '{:,.0f}'.format(s.precio_desde) }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <p class="empty-state">Aún no hay servicios de mantenimiento cargados en Supabase.</p>
+      {% endfor %}
+    </div>
+
+    <div class="cnt-card" style="margin-top:60px">
+      <div class="cnt-logo">Agenda tu <span>servicio</span></div>
+      <p style="color:var(--text-muted);margin:14px 0 28px">Llévanos tu moto y nuestro taller la deja como nueva.</p>
+      <a href="/contacto" class="btn-p">Contáctanos</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

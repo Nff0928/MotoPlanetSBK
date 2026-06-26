@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Contacto | MotoPlanetSBK{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="si">
+    <div class="eyebrow">Contacto</div>
+    <h1 class="sec-title">Hablemos<br>de <span>motos</span></h1>
+    <p>¿Buscas tu próxima moto, repuestos o un servicio a la medida? Escríbenos y te respondemos a la brevedad.</p>
+  </div>
+</section>
+
+<section>
+  <div class="si">
+    <div class="cnt-g">
+
+      <div>
+        {% if enviado %}
+        <div class="form-msg">¡Gracias! Tu mensaje fue enviado correctamente. Te contactaremos pronto.</div>
+        {% elif errores %}
+        <div class="form-msg err">Revisa los datos del formulario e inténtalo de nuevo.</div>
+        {% endif %}
+
+        <form class="cnt-form" method="post" action="/contacto">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+          </div>
+          <div>
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div>
+            <label for="telefono">Teléfono (opcional)</label>
+            <input type="tel" id="telefono" name="telefono">
+          </div>
+          <div>
+            <label for="servicio_interes">Servicio de interés</label>
+            <select id="servicio_interes" name="servicio_interes">
+              <option value="">Selecciona una opción</option>
+              <option value="mantenimiento">Mantenimiento</option>
+              <option value="repuestos">Repuestos</option>
+              <option value="personalizacion">Personalización</option>
+              <option value="venta">Venta de motos</option>
+            </select>
+          </div>
+          <div>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" required></textarea>
+          </div>
+          <button type="submit" class="btn-p">Enviar mensaje</button>
+        </form>
+
+        <div class="cnt-links" style="margin-top:32px">
+          <a href="https://www.instagram.com/motoplanetsbk/" target="_blank" class="cnt-link">
+            <div class="cnt-link-ico">📸</div>
+            <div>
+              <div class="cnt-link-title">Instagram</div>
+              <div class="cnt-link-sub">@motoplanetsbk · 80K seguidores</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="cnt-card" style="margin-bottom:24px">
+          <div class="cnt-logo">Moto<span>Planet</span>SBK</div>
+          <div class="cnt-tagline">Tu mundo en dos ruedas</div>
+          <div class="cnt-badge">🏍️ Colombia · 80K Moteros</div>
+          <a href="https://www.instagram.com/motoplanetsbk/" target="_blank" class="btn-p">Seguir en Instagram</a>
+        </div>
+
+        <iframe class="cnt-map"
+          src="https://www.google.com/maps?q=Colombia&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
